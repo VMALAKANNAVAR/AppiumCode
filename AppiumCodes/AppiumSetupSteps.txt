@@ -1,0 +1,110 @@
+Android Automation Setup Using Appium & Android Studio
+Step-by-Step Setup Guide
+1. Download and Install Android Studio
+Download and install Android Studio.
+2. Install Appium
+Install Appium using npm:
+bash
+npm install -g appium
+
+Also install the Appium Server.
+3. Configure System Variables
+
+Once Android Studio is installed, configure the system variables for the Android SDK.
+
+Set ANDROID_HOME to the Android SDK location.
+Add the following paths to the system PATH:
+text
+%ANDROID_HOME%\bin
+%ANDROID_HOME%\build-tools
+%ANDROID_HOME%\platform-tools
+
+4. Create an Android Virtual Device (AVD)
+Open Android Studio.
+Go to Device Manager (AVD).
+Click on Create New Device.
+Select the required device.
+Select the Android OS version.
+If you face an emulator issue:
+Go to Additional Settings.
+Open Graphics Acceleration.
+Select Software instead of Automatic.
+Click Finish and download the required system image.
+5. Start the Appium Server and Install Appium Inspector
+Start the Appium Server.
+Click on Appium Inspector.
+If Inspector has moved or is unavailable:
+Open the GitHub repository.
+Go to Releases.
+Download the appropriate application package (.zip or .tar.gz).
+6. Start the Android Emulator
+Open Android Studio.
+Run the downloaded virtual device.
+Check whether the emulator starts successfully.
+7. Open Appium Inspector
+
+Once the emulator has started and booted successfully:
+
+Open the Appium Server.
+Open Appium Inspector.
+8. Establish a Connection Between the Emulator and Appium Inspector
+
+Enter the following desired capabilities in Appium Inspector:
+
+Capability	Value
+platformName	Android / iOS
+platformVersion	Android/iOS version
+deviceName	Emulator name
+automationName	Automation engine name
+appium:appActivity	Activity name (noted as an issue during connection)
+app	Application APK file location
+
+Remote Connection Details:
+
+text
+Remote Host: 127.0.0.1
+Remote Path: /wd/hub
+
+9. Find Emulator Configuration Details
+
+All emulator details can be found in the device configuration file.
+
+Steps:
+
+Open Android Studio.
+Go to Device Manager.
+Click the three-dot (ellipsis) button next to the emulator.
+Select Show in Folder.
+Open the configuration file.
+Copy the required details and pass them into Appium Inspector.
+10. Inspect Elements Using Appium Inspector
+
+Once the connection is successfully established:
+
+You can inspect the application elements.
+You can identify and retrieve XPath locators.
+You can inspect the UI hierarchy and element properties.
+11. Navigate to the Next Page
+
+If you want to move to the next page of the application:
+
+Perform the required action on the emulator.
+Come back to Appium Inspector.
+Click the Refresh button.
+The updated screen will be displayed.
+Start inspecting the elements on the new page.
+12. Send Keys Using Appium Inspector
+You can pass sendKeys commands directly through Appium Inspector.
+Quick Reference: Connection Details
+text
+Remote Host  : 127.0.0.1
+Remote Path  : /wd/hub
+
+platformName    : Android / iOS
+platformVersion : Device OS version
+deviceName      : Emulator name
+automationName  : Automation engine
+app             : APK file location
+
+
+Note: The configuration details and terminology above are organized from the handwritten notes. Verify the exact capability values and SDK paths against your installed Appium and Android Studio versions.
